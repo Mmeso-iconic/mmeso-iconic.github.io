@@ -7,10 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;800;900&family=DM+Sans:wght@400;500;700&family=Unbounded:wght@500;800&display=swap" rel="stylesheet">
-
 <script>
 const STUDY = {
-  lastUpdated: "23 November 2026",
+  lastUpdated: "29 November 2026",
   playLink: "https://mmeso-iconic.github.io/depth-guides/",
   codeLink: "https://github.com/Mmeso-iconic/depth-guides",
   protocolLink: "https://github.com/Mmeso-iconic/depth-guides/blob/main/docs/study-protocol.md",
@@ -29,22 +28,36 @@ const STUDY = {
       off: { depth: 0.78, side: 0.19, height: 0.19, time: 23.7 }, on: { depth: 0.04, side: 0.02, height: 0.54, time: 15.0 } },
     { id: "P6", experience: "no",  device: "iOS (Safari)", first: "ON", easier: "same",
       off: { depth: 0.11, side: 0.11, height: 0.04, time: 42.7 }, on: { depth: 0.12, side: 0.03, height: 0.06, time: 38.6 } },
+    { id: "P7", experience: "yes", device: "iPhone", first: "OFF", easier: "same",
+      off: { depth: 1.43, side: 0.19, height: 0.21, time: 21.7 }, on: { depth: 0.13, side: 0.11, height: 0.07, time: 14.0 } },
+    { id: "P8", experience: "no",  device: "Android phone", first: "ON", easier: "same",
+      off: { depth: 0.77, side: 0.15, height: 0.16, time: 17.0 }, on: { depth: 0.55, side: 0.33, height: 0.19, time: 22.5 } },
+    { id: "P9", experience: "no",  device: "Laptop (Mac, Chrome)", first: "OFF", easier: "with guides",
+      off: { depth: 0.13, side: 0.56, height: 0.22, time: 25.4 }, on: { depth: 0.06, side: 0.03, height: 0.02, time: 11.1 } },
+    { id: "P10", experience: "no", device: "iPhone", first: "OFF", easier: "with guides",
+      off: { depth: 4.00, side: 0.62, height: 0.50, time: 25.3 }, on: { depth: 0.89, side: 0.18, height: 0.10, time: 63.6 } },
+    { id: "P11", experience: "yes", device: "iPhone", first: "ON", easier: "same",
+      off: { depth: 1.77, side: 0.33, height: 0.21, time: 16.2 }, on: { depth: 1.11, side: 0.68, height: 0.45, time: 12.8 } },
   ],
 
   // What participants said (from voice notes). Leave the list empty to hide this section.
   quotes: [
     { id: "P4", text: "The pole and the floor shadow really helped. I was able to easily identify the position of the ball in 3D." },
+    { id: "P9", text: "The game took a little longer than expected to load. The welcome screen wasn't easy on the eyes, but once you move past that, it's a pretty decent game." },
+    { id: "P8", text: "There wasn't any difference for me with the pole or without." },
+    { id: "P8", text: "The instructions were a bit confusing in the beginning, but once I got the hang of it, it was okay." },
+    { id: "P7", text: "The controls were good." },
     { id: "P4", text: "It did not specify at what axis. I first tried aligning them horizontally, then vertically, and later realised they had to be aligned on all three axes at the same time." },
   ],
 
   // Update the status of each hypothesis as data comes in
   hypotheses: [
     { code: "H1", text: "Depth (near/far) is harder to judge than side or height.", status: "Supported so far",
-      note: "Without guides, all four experienced players' depth errors were 3 to 6 times larger than their side or height errors. For the two first-timers, depth was no harder than the other directions." },
+      note: "Without guides, all six experienced players' depth errors were 3 to 8 times larger than their side or height errors. For the five first-timers it was mixed: clear for P8 and P10, absent for the other three." },
     { code: "H2", text: "Guides reduce depth error.", status: "Supported so far",
-      note: "Depth error fell by about 95% or more for all four experienced players. P5 played with guides first, so practice alone cannot explain the drop. The two first-timers barely changed." },
-    { code: "H3", text: "Guides help people without 3D experience more.", status: "Early signs against",
-      note: "Both first-timers were already precise without guides, so the guides had little left to fix. The experienced players gained far more." },
+      note: "Depth error fell by 90% or more for five of the six experienced players. P5 and P11 played with guides first and still did worse in their later round without guides, so practice alone cannot explain the drop. P11's guided average was pulled up by two rushed early placements. For the five first-timers the change ranged from none to large (P10), and learning the controls is hard to separate from the guides." },
+    { code: "H3", text: "Guides help people without 3D experience more.", status: "Mixed",
+      note: "Three of the five first-timers were already fairly precise without guides, so the guides had little to fix. P10 started far off and improved a lot, but played without guides first and only got it right from the seventh placement on, so learning the controls may explain much of that." },
     { code: "H4", text: "Further targets are harder.", status: "Mixed",
       note: "Depth error grew with distance for two experienced players, but P5's biggest misses were on the nearer targets." },
   ],
@@ -198,7 +211,7 @@ const STUDY = {
       <div><b>Role</b><span>Solo: research, design, development</span></div>
       <div><b>Timeline</b><span>November 2026, ongoing</span></div>
       <div><b>Tools</b><span>Unity 6, C#, WebGL, Python, GitHub Pages</span></div>
-      <div><b>Status</b><span class="live"><span id="nCount">6</span>&nbsp;participants · live pilot</span></div>
+      <div><b>Status</b><span class="live"><span id="nCount">11</span>&nbsp;participants · live pilot</span></div>
     </div>
     <div class="hero-actions">
       <a class="btn" id="playBtn" href="https://mmeso-iconic.github.io/depth-guides/?first=on">▶ Take part (5 min)</a>
@@ -303,9 +316,9 @@ const STUDY = {
 
     <div class="narrow">
       <div class="finding reveal"><div class="n">1</div><div><h3>Depth is the hard direction</h3><p>Without guides, the experienced players were far more wrong about near and far than about left, right, up or down. On screen, the cube probably looked lined up with the ball while actually sitting metres in front of or behind it, and several of these placements took under five seconds.</p></div></div>
-      <div class="finding reveal"><div class="n">2</div><div><h3>The guides nearly erased it</h3><p>With guides on, depth error fell by about 95% or more for every experienced player, including P5, who played the guides round first, so practice alone cannot explain it. Height error did not always follow: for P5 it rose, which suggests the pole shows <i>where</i> an object is better than <i>how high</i> it is.</p></div></div>
-      <div class="finding reveal"><div class="n">3</div><div><h3>Nobody felt the difference</h3><p>Five of the six participants said both rounds felt <b>about the same</b>, despite very different accuracy. Without guides, people don't know they're wrong. For design, that matters: if users can't feel an error, they won't ask for help.</p></div></div>
-      <div class="finding reveal"><div class="n">4</div><div><h3>A surprise about experience</h3><p>Both participants without 3D experience were among the most accurate even without guides, and they were also the slowest (about 34 and 43 seconds per target). The experienced players placed faster and were confidently wrong. Care and speed, not experience, may be the real story, and the guides mattered most for people who moved quickly.</p></div></div>
+      <div class="finding reveal"><div class="n">2</div><div><h3>The guides nearly erased it</h3><p>With guides on, depth error fell by 90% or more for five of the six experienced players, including P5, who played the guides round first, so practice alone cannot explain it. P11, who also started with guides, missed badly on their first two guided placements (3 and 8 seconds each) and then placed almost exactly; their later round without guides was still far worse. Height error did not always follow: for P5 it rose, which suggests the pole shows <i>where</i> an object is better than <i>how high</i> it is.</p></div></div>
+      <div class="finding reveal"><div class="n">3</div><div><h3>Nobody felt the difference</h3><p>Eight of the eleven participants said both rounds felt <b>about the same</b>, despite very different accuracy. Without guides, people don't know they're wrong. For design, that matters: if users can't feel an error, they won't ask for help.</p></div></div>
+      <div class="finding reveal"><div class="n">4</div><div><h3>A surprise about experience</h3><p>Three of the five participants without 3D experience were fairly accurate even without guides, and the two slowest players of all were first-timers (about 34 and 43 seconds per target). The exceptions were P8, who moved faster and missed more, and P10, who seemed to need several placements to learn the controls. So experience may not be the real story: speed is. Across players, the fastest placements were the ones that went wrong. P7's two fastest placements without guides (7 and 4 seconds) were their two biggest misses, and P8's single largest miss came from a 6-second placement, even with guides on.</p></div></div>
     </div>
 
     <div class="narrow" id="quotesWrap" style="margin-top:30px"></div>
@@ -318,9 +331,10 @@ const STUDY = {
     <div class="sec-head reveal"><span class="num">07</span><h2>Honest limits</h2></div>
     <ul class="clean reveal">
       <li><b>Tiny sample.</b> These are early trends from a handful of people, not proof.</li>
-      <li><b>Order effect.</b> P1 to P4 all played without guides first because of a bug in the random order (fixed in v4), so practice may explain part of their improvement. P5 and P6 started with guides through the new links, so the split is now four to two, and the next participants start with guides to even it out.</li>
+      <li><b>Order effect.</b> P1 to P4 all played without guides first because of a bug in the random order (fixed in v4), so practice may explain part of their improvement. P5, P6, P8 and P11 started with guides, so the split is now seven to four, and the next participants start with guides to even it out.</li>
       <li><b>Different target sets.</b> Each round uses its own five targets, so target difficulty may differ slightly between conditions.</li>
-      <li><b>Different phones.</b> Screen size and touch accuracy vary between devices.</li>
+      <li><b>Different phones.</b> Screen size and touch accuracy vary between devices. P7's first attempt was played in portrait, where the on-screen buttons overlap, so it was excluded and they replayed in landscape. P9 played on a laptop, the first non-phone player.</li>
+      <li><b>Learning the controls.</b> Several players made their worst placements early (P8 and P9 in their first one or two tries; P10's first six placements were all far off and the last four almost exact; P11's first two were their worst), and two found the instructions confusing at first (P4, P8). A short practice round before the scored rounds would separate learning the game from the effect of the guides.</li>
       <li><b>Informal pilot.</b> This is design research for learning, without formal ethics approval, so results won't be published as a study.</li>
     </ul>
   </div>
@@ -428,18 +442,21 @@ const STUDY = {
 
   // Slope chart: each participant's depth error OFF → ON
   (function () {
-    const W = 460, H = 260, top = 24, bottom = 36, x1 = 110, x2 = 350;
+    const W = 460, H = 320, top = 24, bottom = 36, x1 = 110, x2 = 350;
     const maxV = Math.max(...P.map(p => p.off.depth), ...P.map(p => p.on.depth), 0.1) * 1.1;
     const y = v => top + (1 - v / maxV) * (H - top - bottom);
     let s = `<svg viewBox="0 0 ${W} ${H}" width="100%">`;
     s += `<line x1="${x1}" y1="${top}" x2="${x1}" y2="${H - bottom}" stroke="#eee"/><line x1="${x2}" y1="${top}" x2="${x2}" y2="${H - bottom}" stroke="#eee"/>`;
     s += `<text x="${x1}" y="${H - 12}" text-anchor="middle" font-size="13" font-weight="700">Guides OFF</text><text x="${x2}" y="${H - 12}" text-anchor="middle" font-size="13" font-weight="700">Guides ON</text>`;
     // keep labels from overlapping when values are close
-    const spread = (vals) => { const o = vals.map((v, i) => ({ i, y: y(v) })).sort((a, b) => a.y - b.y);
-      for (let k = 1; k < o.length; k++) if (o[k].y - o[k - 1].y < 15) o[k].y = o[k - 1].y + 15;
+    const spread = (vals) => { const o = vals.map((v, i) => ({ i, y: y(v) })).sort((a, b) => b.y - a.y);
+      // stack labels upward from the bottom so the top ones stay next to their dots
+      for (let k = 0; k < o.length; k++) {
+        if (k === 0) o[k].y = Math.min(o[k].y, H - bottom + 4);
+        else if (o[k - 1].y - o[k].y < 15) o[k].y = o[k - 1].y - 15;
+      }
       const r = []; o.forEach(e => r[e.i] = e.y); return r; };
     const offY = spread(P.map(p => p.off.depth)), onY = spread(P.map(p => p.on.depth));
-    [offY, onY].forEach(arr => { if (Math.max(...arr) > H - bottom + 4) { const shift = Math.max(...arr) - (H - bottom + 4); for (let k = 0; k < arr.length; k++) arr[k] -= shift; } });
     P.forEach((p, idx) => {
       const col = p.experience === "no" ? "#7C5CFF" : "#FF6B1A";
       s += `<line x1="${x1}" y1="${y(p.off.depth)}" x2="${x2}" y2="${y(p.on.depth)}" stroke="${col}" stroke-width="3" opacity=".85"/>`;
