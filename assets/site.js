@@ -30,15 +30,19 @@
     else {
       still.style.display = 'none'; fadeEls.forEach(e => { e.style.opacity = 0; e.style.transition = 'opacity .8s'; });
       name.style.clipPath = 'inset(0 100% 0 0)';
+      hero.classList.add('cine');
+      const spot = document.createElement('div'); spot.className = 'hero-spot'; hero.appendChild(spot);
+      const endFrac = () => (innerWidth <= 820 ? .5 : endX);
       const frame = () => {
         const t = walk.currentTime, W = hero.clientWidth;
-        const p = Math.min(t / WALK, 1), x = (-0.12 + (endX + 0.12) * p) * W;
-        walk.style.left = x + 'px'; walk.style.transform = 'translateX(-50%)'; if (floor) floor.style.left = x + 'px';
+        const p = Math.min(t / WALK, 1), e = endFrac(), x = (-0.12 + (e + 0.12) * p) * W, s = .9 + .1 * (1 - Math.pow(1 - p, 2));
+        walk.style.left = x + 'px'; walk.style.transform = `translateX(-50%) scale(${s})`; if (floor) floor.style.left = x + 'px'; spot.style.left = x + 'px';
+        if (t > WALK - .3) hero.classList.remove('cine');
         let edge = x + walk.clientWidth * .05;
         if (t > WALK) edge += (W - edge) * Math.min((t - WALK) / 1.1, 1);
         name.style.clipPath = `inset(0 ${Math.max(0, W - edge)}px 0 0)`;
         if (t > WALK + .6) fadeEls.forEach(e => e.style.opacity = 1);
-        if (!walk.ended) requestAnimationFrame(frame); else { name.style.clipPath = 'none'; walk.style.left = ''; walk.style.transform = ''; if (floor) floor.style.left = ''; }
+        if (!walk.ended) requestAnimationFrame(frame); else { hero.classList.remove('cine'); name.style.clipPath = 'none'; walk.style.left = ''; walk.style.transform = ''; if (floor) floor.style.left = ''; }
       };
       walk.addEventListener('playing', () => requestAnimationFrame(frame), { once: true });
       walk.play().catch(showStill);
