@@ -49,9 +49,9 @@ html[data-theme="dark"] .ab-hero p b{color:var(--or-l)}
 .tl .yr{font-family:var(--display);font-size:34px;color:var(--or)}
 .tl h3{font-size:18px;font-weight:800;text-transform:uppercase;letter-spacing:.02em;margin:8px 0 10px}
 .tl p{font-size:16px;line-height:1.6;color:var(--muted)}
-.tl .row.now .yr{color:var(--ink)}
+.tl .row.nowrow .yr{color:var(--ink)}
 @media (max-width:900px){.ab-hero{grid-template-columns:minmax(0,1fr)}.board{height:640px}
- .tl .rail,.tl .fill{left:14px}.tl .row{grid-template-columns:40px minmax(0,1fr)}.tl .row .dot{grid-column:1}.tl .row .card2{grid-column:2!important;transform:translateX(30px)!important}.tl .row.lit .card2{transform:none!important}}
+ .tl .rail,.tl .fill{left:14px}.tl .row{grid-template-columns:40px minmax(0,1fr)}.tl .row .dot{grid-column:1}.tl .row .card2{grid-column:2!important;transform:translateX(30px)!important}.tl .row.lit .card2{transform:none!important}.badge-wrap{position:relative;right:auto;top:auto;margin:150px auto 0;width:190px}}
 </style>
 </head>
 <body>
@@ -112,7 +112,7 @@ html[data-theme="dark"] .ab-hero p b{color:var(--or-l)}
     ['Now', 'Building toward XR research', 'Small 3D interaction experiments like Depth Guides, and preparing for graduate research in human-centred XR.']
   ];
   const tl = document.querySelector('.tl');
-  tl.insertAdjacentHTML('beforeend', steps.map((s, i) => `<div class="row${i === steps.length - 1 ? ' now' : ''}"><span class="dot"></span><div class="card2"><div class="yr">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p></div></div>`).join(''));
+  tl.insertAdjacentHTML('beforeend', steps.map((s, i) => `<div class="row${i === steps.length - 1 ? ' nowrow' : ''}"><span class="dot"></span><div class="card2"><div class="yr">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p></div></div>`).join(''));
 
   /* the orange line grows as you scroll and lights each year it reaches */
   const fill = tl.querySelector('.fill'), rows = [...tl.querySelectorAll('.row')];

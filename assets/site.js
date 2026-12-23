@@ -219,3 +219,13 @@
   addEventListener('resize', layout);
   build();
 })();
+
+/* mobile menu */
+(() => {
+  const nav = document.querySelector('.nav'); if (!nav || nav.querySelector('.menu-btn')) return;
+  const b = document.createElement('button'); b.className = 'menu-btn'; b.setAttribute('aria-expanded', 'false'); b.innerHTML = 'Menu <span aria-hidden="true">☰</span>';
+  nav.appendChild(b);
+  b.onclick = e => { e.stopPropagation(); const o = nav.classList.toggle('open'); b.setAttribute('aria-expanded', o); b.innerHTML = o ? 'Close <span aria-hidden="true">✕</span>' : 'Menu <span aria-hidden="true">☰</span>'; };
+  nav.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); b.innerHTML = 'Menu <span aria-hidden="true">☰</span>'; }));
+  document.addEventListener('click', e => { if (!nav.contains(e.target) && nav.classList.contains('open')) b.click(); });
+})();
