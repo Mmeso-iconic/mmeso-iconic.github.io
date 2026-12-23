@@ -231,7 +231,7 @@ video.hero-me{width:auto;background:transparent}
   .sit-text{-webkit-mask:url(img/sit/text-mask.png) center/100% 100% no-repeat;mask:url(img/sit/text-mask.png) center/100% 100% no-repeat;
     background:var(--ink)}
   .sit-edge{position:absolute;inset:0;-webkit-mask:url(img/sit/outline-mask.png) center/100% 100% no-repeat;mask:url(img/sit/outline-mask.png) center/100% 100% no-repeat;background:repeating-linear-gradient(100deg,rgba(242,106,27,.15) 0,#FFB27A 6%,#F26A1B 9%,rgba(242,106,27,.15) 16%,rgba(242,106,27,.15) 24%);background-size:250% 100%;animation:edgeflow 9s linear infinite,edgepulse 6s ease-in-out infinite}
-  .sit-glow{filter:drop-shadow(0 0 6px rgba(242,106,27,.7))}
+  .sit-glow{filter:drop-shadow(0 0 4px rgba(242,106,27,.6))}
   html[data-theme="dark"] .sit-glow{filter:drop-shadow(0 0 8px rgba(242,106,27,.8)) drop-shadow(0 0 22px rgba(242,106,27,.4))}
   .sit-hand{left:60.2%;top:11.875%;width:8.99%;transform-origin:52% 97%;animation:wave 6s ease-in-out infinite;cursor:pointer}
   .sit-blink{left:46.9%;top:12.5%;width:10.16%;opacity:0;animation:blink 4.2s linear infinite}
