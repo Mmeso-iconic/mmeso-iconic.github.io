@@ -1,5 +1,246 @@
 /* Project stories. Every image lives on this site, so nobody has to open Figma. */
 window.STORIES = {
+  depth: {
+   "title": "DEPTH GUIDES",
+   "chip": "XR interaction research · Unity · 2026",
+   "world": "#111111",
+   "ink": "#FFFFFF",
+   "accent": "#F26A1B",
+   "wide": true,
+   "line": "Can one simple visual cue help people judge depth in 3D, especially people meeting 3D for the first time? I designed, built and ran this study on my own.",
+   "facts": [
+    [
+     "Role",
+     "Solo: research, design, development"
+    ],
+    [
+     "Timeline",
+     "November 2026, ongoing"
+    ],
+    [
+     "Tools",
+     "Unity 6, C#, WebGL, Python"
+    ],
+    [
+     "Result",
+     "96% less depth error with guides"
+    ]
+   ],
+   "links": [
+    [
+     "▶ Play the experiment",
+     "https://mmeso-iconic.github.io/depth-guides/"
+    ],
+    [
+     "Code & data ↗",
+     "https://github.com/Mmeso-iconic/depth-guides"
+    ]
+   ],
+   "cover": [
+    "depth/title.webp",
+    "depth/guides-on.webp",
+    "depth/guides-move.webp"
+   ],
+   "chapters": [
+    {
+     "kicker": "The problem",
+     "title": "Near and far, you have to guess.",
+     "text": "On a flat screen, you can see left, right, up and down directly. Near and far you have to guess, from clues like size, perspective and shadows. People who grew up with 3D games read those clues without thinking. People who didn't, often can't. I've never been taught to draw, and I still taught myself to model a 3D character in Blender. I've also taught girls in Kano who had never touched a laptop. If XR and 3D tools ever reach people like them, they will meet this problem with no training at all, in tools designed by people who already think in 3D. So I built a tiny experiment to ask one question.",
+     "type": "quote",
+     "quote": "Can a simple visual cue close that gap?"
+    },
+    {
+     "kicker": "What I'm testing",
+     "title": "Four hypotheses, updated as results arrive.",
+     "text": "It builds on research showing that simple, non-intrusive visual guides help people draw more accurately in VR, whatever their spatial ability.",
+     "type": "cards",
+     "cards": [
+      [
+       "H1 · Supported so far",
+       "Depth (near/far) is harder to judge than side or height."
+      ],
+      [
+       "H2 · Supported so far",
+       "Guides reduce depth error."
+      ],
+      [
+       "H3 · Mixed",
+       "Guides help people without 3D experience more."
+      ],
+      [
+       "H4 · Mixed",
+       "Further targets are harder."
+      ]
+     ]
+    },
+    {
+     "kicker": "The task",
+     "title": "Move the orange cube to the teal ball.",
+     "text": "Players move an orange cube to the exact spot of a teal ball in a furnished room, then press PLACE. Two rounds of five targets. One simple action isolates depth judgement from everything else. The guides are a thin pole from each object to the floor and a matching shadow disc underneath. They turn a hard depth question into an easy floor-position question, without blocking the view.",
+     "type": "image",
+     "image": "depth/guides-on.webp"
+    },
+    {
+     "kicker": "Design decisions",
+     "title": "Is it fair, and can anyone take part?",
+     "text": "Every design decision had to answer those two questions.",
+     "type": "cards",
+     "cards": [
+      [
+       "No real shadows",
+       "Shadows are themselves a depth cue. Leaving them on would quietly help the no-guides round."
+      ],
+      [
+       "Fixed targets",
+       "Everyone gets the same ten positions, so differences come from the person and the condition, not luck."
+      ],
+      [
+       "Balanced round order",
+       "People improve with practice, so half start with guides and half without."
+      ],
+      [
+       "Error split three ways",
+       "Depth, side and height recorded separately, plus time and distance. One total would hide where people go wrong."
+      ],
+      [
+       "Phone-first",
+       "A web build with on-screen buttons and no install. The people I care about most are less likely to own a headset."
+      ],
+      [
+       "How it felt",
+       "Players say which round felt easier. Comparing feelings with numbers often reveals the most interesting design problems."
+      ]
+     ]
+    },
+    {
+     "kicker": "How it evolved",
+     "title": "Four versions and one pink screen.",
+     "text": "The study got better each time something went wrong.",
+     "type": "cards",
+     "cards": [
+      [
+       "v1 · A bare prototype",
+       "A cube, a sphere and a floor. It worked, but felt like an exercise with nobody in it."
+      ],
+      [
+       "v2 · A real place",
+       "A warm room with furniture, a small character who cheers good placements, and touch buttons for phones."
+      ],
+      [
+       "v3 · An actual experiment",
+       "Fixed targets, counterbalanced order, per-axis error, experience questions and a results screen."
+      ],
+      [
+       "v4 · A coin that always landed the same way",
+       "The first four players all started without guides. The web build's random coin flip gave the same result on every load. I now seed it from the clock, and the link sets the order."
+      ],
+      [
+       "Fix · The pink screen",
+       "On the first phone test everything rendered pink: the build had stripped a shader. Linking a real material asset kept it in."
+      ]
+     ]
+    },
+    {
+     "kicker": "Who took part",
+     "title": "Eleven people, on their own phones.",
+     "text": "Participants open the link, play both rounds (about five minutes), then send back a screenshot of their results with a short voice note on what made it hard. Six had 3D experience and five did not. Names are replaced with IDs (P1, P2…).",
+     "type": "image",
+     "image": "depth/title.webp"
+    },
+    {
+     "kicker": "What I found",
+     "title": "Depth is the hard direction, and the guides nearly erased it.",
+     "text": "Without guides, the experienced players were far more wrong about near and far than about left, right, up or down. With guides on, depth error fell by 90% or more for five of the six experienced players, including P5, who played the guides round first, so practice alone cannot explain it. Height error did not always follow, which suggests the pole shows where an object is better than how high it is.",
+     "type": "image",
+     "image": "depth/chart.webp"
+    },
+    {
+     "kicker": "The surprise",
+     "title": "Nobody felt the difference.",
+     "text": "Eight of the eleven participants said both rounds felt about the same, despite very different accuracy. Without guides, people don't know they're wrong. For design, that matters: if users can't feel an error, they won't ask for help. And experience may not be the real story: speed is. Across players, the fastest placements were the ones that went wrong.",
+     "type": "quote",
+     "quote": "If users can't feel an error, they won't ask for help."
+    },
+    {
+     "kicker": "In their words",
+     "title": "What players told me.",
+     "text": "From the voice notes participants sent after playing.",
+     "type": "cards",
+     "cards": [
+      [
+       "P4",
+       "“The pole and the floor shadow really helped. I was able to easily identify the position of the ball in 3D.”"
+      ],
+      [
+       "P8",
+       "“There wasn't any difference for me with the pole or without.”"
+      ],
+      [
+       "P4",
+       "“I first tried aligning them horizontally, then vertically, and later realised they had to be aligned on all three axes at the same time.”"
+      ],
+      [
+       "P9",
+       "“Once you move past the welcome screen, it's a pretty decent game.”"
+      ]
+     ]
+    },
+    {
+     "kicker": "Honest limits",
+     "title": "Early trends, not proof.",
+     "text": "This is design research for learning, without formal ethics approval, so the results won't be published as a study.",
+     "type": "cards",
+     "cards": [
+      [
+       "Tiny sample",
+       "Eleven people. These are trends, not proof."
+      ],
+      [
+       "Order effect",
+       "P1 to P4 all started without guides because of the coin bug, so practice may explain part of their improvement."
+      ],
+      [
+       "Different targets and phones",
+       "Each round has its own targets, and screen size and touch accuracy vary."
+      ],
+      [
+       "Learning the controls",
+       "Several players made their worst placements early. A practice round would separate learning the game from the effect of the guides."
+      ]
+     ]
+    },
+    {
+     "kicker": "What's next",
+     "title": "More first-timers, then a headset.",
+     "text": "Anyone can take part, whatever their age, background or experience with 3D, and every new person makes the picture clearer. It takes about five minutes on a phone held sideways.",
+     "type": "cards",
+     "cards": [
+      [
+       "More first-timers",
+       "Run it with Tech Sis Diaries girls and older adults, the people this question is really about."
+      ],
+      [
+       "Show people their error",
+       "Test whether instant feedback (\"you were 2 m too close\") changes how people judge depth."
+      ],
+      [
+       "Compare cues",
+       "A floor grid, a depth number and a soft glow against the pole and shadow."
+      ],
+      [
+       "Bring it into VR",
+       "The same task in a headset, where stereo vision adds another depth cue."
+      ]
+     ]
+    },
+    {
+     "kicker": "Next",
+     "title": "Thanks for reading.",
+     "text": "Play the experiment yourself, then see the rest of my work.",
+     "type": "end"
+    }
+   ]
+  },
   vitdaa: {
     title: 'VITDAA', chip: 'UX & UI · Collaboration · Live product', world: '#E30613', ink: '#FFFFFF', accent: '#FFD1D4', live: 'https://www.vitdaa.com/',
     line: 'An African super-app for food, luxury and travel, designed with John Oyebamiji. I did most of the wireframing and UX thinking and about half of the high-fidelity screens.',
@@ -18,6 +259,9 @@ window.STORIES = {
       { kicker: 'Working together', title: 'Two designers, one product.',
         text: 'John and I split the product between us. I focused on the UX structure and wireframes and shared the high-fidelity design with him, which meant agreeing on one system and reviewing each other\'s screens.',
         type: 'compare-list', lt: 'What I led', left: ['UX thinking and structure', 'Most of the wireframes', 'About half of the high-fidelity screens'], rt: 'What we shared', right: ['One visual system', 'Reviews of each other\'s work', 'A product that went live'] },
+      { kicker: 'The web side', title: 'The same system, on the web.',
+        text: 'The ecosystem also needed websites: Vitdaa itself, VitRide for riders, drivers and fleet partners, and the services and careers pages. Drag across to see the pages John and I designed in the same red, white and navy system.',
+        type: 'pan', image: 'vitdaa/web-pages.webp' },
       { kicker: 'It shipped', title: 'Now a live product.',
         text: 'Vitdaa is live today. The site below is the real thing, not a mock-up.',
         type: 'image', image: 'vitdaa/live-home.webp' },

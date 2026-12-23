@@ -93,7 +93,7 @@
     { id: 'depth', year: '2026', title: 'DEPTH GUIDES', chip: 'Research · Unity', cats: ['research', '3d'],
       text: "Can a pole and a floor shadow help first-time players judge depth? It did. They just couldn't feel it.",
       try: 'Move your cursor over the card: it tilts in 3D and its shadow moves with it.',
-      world: '#111111', ink: '#FFFFFF', cbg: '#1A1A1A', cink: '#FFFFFF', href: 'depth-guides-study.html', mode: 'tilt',
+      world: '#111111', ink: '#FFFFFF', cbg: '#1A1A1A', cink: '#FFFFFF', href: 'case.html?p=depth', mode: 'tilt',
       art: `<svg viewBox="0 0 260 300" fill="none"><path d="M20 250 L130 215 L240 250 L130 285 Z" stroke="#3a3a3a" stroke-width="2"/><g class="dg-cube"><rect x="100" y="60" width="60" height="60" stroke="#F26A1B" stroke-width="3"/><path d="M100 60 l18-16 h60 l-18 16 M160 60 l18-16 v60 l-18 16" stroke="#F26A1B" stroke-width="3"/></g><line x1="130" y1="120" x2="130" y2="244" stroke="#F26A1B" stroke-width="2"/><ellipse class="dg-shadow" cx="130" cy="248" rx="30" ry="7" fill="#F26A1B" fill-opacity=".45"/><circle cx="200" cy="110" r="22" stroke="#fff" stroke-width="2" stroke-dasharray="5 6"/></svg>` },
     { id: 'plenty', year: '2022', title: 'PLENTYWAKA', chip: 'UX case study', cats: ['ux'],
       text: 'Research, personas and flows for booking a ride across Lagos without the chaos.',
