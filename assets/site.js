@@ -32,21 +32,21 @@
       art: `<svg viewBox="0 0 260 300" fill="none"><rect width="260" height="300" fill="#1c1c1c"/><path d="M0 70 H260 M0 170 H260 M70 0 V300 M190 0 V300" stroke="#2a2a2a" stroke-width="14"/><path class="route" d="M40 250 C90 230 90 170 130 160 S200 120 210 60" stroke="#F5BC1B" stroke-width="4"/><circle cx="210" cy="60" r="9" fill="#F5BC1B"/><g class="bus"><rect x="22" y="232" width="40" height="24" rx="6" fill="#F5BC1B"/><circle cx="32" cy="258" r="5" fill="#fff"/><circle cx="52" cy="258" r="5" fill="#fff"/></g></svg>` },
     { id: 'soup', title: 'JUST SOUP', chip: 'School project', cats: ['ux'],
       text: 'A food-ordering app taken from user flow, to wireframe, to final screen.',
-      try: 'Hover the card: it flips from the final screen to my wireframe.',
-      world: '#1F5135', ink: '#FFFFFF', cbg: '#F4A62A', cink: '#111111', href: '#', mode: 'flip',
-      art: `<svg viewBox="0 0 260 300" fill="none"><rect width="260" height="300" fill="#FFF6E8"/><rect x="20" y="20" width="220" height="110" rx="14" fill="#F4A62A"/><path d="M70 95 h120 a60 60 0 0 1 -120 0z" fill="#fff"/><path d="M105 80 c-8-12 8-16 0-28 M130 80 c-8-12 8-16 0-28 M155 80 c-8-12 8-16 0-28" stroke="#fff" stroke-width="3"/><rect x="20" y="150" width="140" height="14" rx="7" fill="#1F5135"/><rect x="20" y="174" width="100" height="10" rx="5" fill="#c9bba3"/><rect x="20" y="236" width="220" height="44" rx="22" fill="#1F5135"/></svg>`,
-      back: `<svg viewBox="0 0 260 300" fill="none" stroke="#999" stroke-width="2"><rect width="260" height="300" fill="#fff" stroke="none"/><rect x="20" y="20" width="220" height="110" rx="14" stroke-dasharray="6 6"/><path d="M20 20 L240 130 M240 20 L20 130"/><rect x="20" y="150" width="140" height="14" rx="7"/><rect x="20" y="174" width="100" height="10" rx="5"/><rect x="20" y="236" width="220" height="44" rx="22"/><text x="130" y="210" fill="#999" stroke="none" font-size="13" text-anchor="middle" font-family="DM Sans">wireframe</text></svg>` },
+      try: 'Hover the card: it flips from the final screen back to my wireframe.',
+      world: '#1F5135', ink: '#FFFFFF', cbg: '#F4A62A', cink: '#111111', href: 'case.html?p=soup', mode: 'flip',
+      art: `<img src="assets/work/soup/home.webp" alt="" style="width:100%;height:100%;object-fit:cover;object-position:top">`,
+      back: `<img src="assets/work/soup/wf-food.webp" alt="" style="width:100%;height:100%;object-fit:cover;object-position:top">` },
     { id: 'connect', title: 'CONNECT', chip: 'Unfinished brief', cats: ['ux'],
       text: 'A hiring platform where the brief changed under me. What I researched and designed before it did.',
-      try: 'Hover the card: it flips between the candidate side and the employer side.',
-      world: '#23286B', ink: '#FFFFFF', cbg: '#EEF0FF', cink: '#23286B', href: '#', mode: 'flip',
-      art: `<svg viewBox="0 0 260 300" fill="none"><rect width="260" height="300" fill="#EEF0FF"/><text x="20" y="40" font-family="DM Sans" font-size="13" font-weight="700" fill="#23286B">Candidate</text><circle cx="60" cy="95" r="30" fill="#C9CDFB"/><rect x="105" y="78" width="120" height="12" rx="6" fill="#23286B"/><rect x="105" y="100" width="80" height="10" rx="5" fill="#A9AEEA"/><rect x="20" y="150" width="220" height="56" rx="12" fill="#fff"/><rect x="34" y="166" width="120" height="10" rx="5" fill="#A9AEEA"/><rect x="34" y="184" width="80" height="8" rx="4" fill="#C9CDFB"/><rect x="20" y="236" width="220" height="44" rx="22" fill="#23286B"/><text x="130" y="263" font-family="DM Sans" font-size="13" fill="#fff" text-anchor="middle">Take the skills quiz</text></svg>`,
-      back: `<svg viewBox="0 0 260 300" fill="none"><rect width="260" height="300" fill="#23286B"/><text x="20" y="40" font-family="DM Sans" font-size="13" font-weight="700" fill="#fff">Employer</text><g fill="#3A40A0"><rect x="20" y="60" width="105" height="80" rx="12"/><rect x="135" y="60" width="105" height="80" rx="12"/><rect x="20" y="150" width="105" height="80" rx="12"/><rect x="135" y="150" width="105" height="80" rx="12"/></g><circle cx="72" cy="90" r="16" fill="#C9CDFB"/><circle cx="187" cy="90" r="16" fill="#C9CDFB"/><circle cx="72" cy="180" r="16" fill="#C9CDFB"/><circle cx="187" cy="180" r="16" fill="#C9CDFB"/><rect x="20" y="246" width="220" height="34" rx="17" fill="#fff"/><text x="130" y="268" font-family="DM Sans" font-size="12" fill="#23286B" text-anchor="middle">Found 10 candidates</text></svg>` },
+      try: 'Hover the card: it flips from the candidate side to the employer side.',
+      world: '#23286B', ink: '#FFFFFF', cbg: '#EEF0FF', cink: '#23286B', href: 'case.html?p=connect', mode: 'flip',
+      art: `<img src="assets/work/connect/c-hired.webp" alt="" style="width:100%;height:100%;object-fit:cover;object-position:top">`,
+      back: `<img src="assets/work/connect/e-matters.webp" alt="" style="width:100%;height:100%;object-fit:cover;object-position:top">` },
     { id: 'yochat', title: 'YO! CHAT', chip: 'Pitch, not selected', cats: ['ux'],
       text: 'Making a chat-and-payments app feel safe from the very first screen.',
-      try: 'Hover the card: the chat starts typing and a payment lands.',
-      world: '#6C5CE7', ink: '#FFFFFF', cbg: '#FFFFFF', cink: '#4B3CC4', href: '#', mode: 'chat',
-      art: `<svg viewBox="0 0 260 300" fill="none"><rect width="260" height="300" fill="#F3F0FF"/><g class="bubble"><path d="M30 60 h160 a20 20 0 0 1 20 20 v60 a20 20 0 0 1 -20 20 h-100 l-30 26 v-26 h-30 a20 20 0 0 1 -20 -20 v-60 a20 20 0 0 1 20 -20z" fill="#6C5CE7"/><g class="dots" fill="#fff"><circle cx="85" cy="110" r="7"/><circle cx="110" cy="110" r="7"/><circle cx="135" cy="110" r="7"/></g></g><g class="coin"><circle cx="190" cy="225" r="38" fill="#111"/><text x="190" y="240" text-anchor="middle" font-family="Anton" font-size="40" fill="#B9AEFF">₦</text></g></svg>` }
+      try: 'Hover the card: the logo assembles itself, like the real splash screen.',
+      world: '#6C5CE7', ink: '#FFFFFF', cbg: '#FFFFFF', cink: '#4B3CC4', href: 'case.html?p=yochat', mode: 'frames',
+      art: `<img src="assets/work/yochat/splash-final.webp" alt="" style="width:100%;height:100%;object-fit:cover;object-position:top">` }
   ];
 
   const work = $('.work'); if (!work) return;
@@ -63,6 +63,11 @@
       c.innerHTML = `<div class="face front"><div class="art">${p.art}</div><div class="cap"><small>${p.chip}</small><h3>${p.title}</h3></div><span class="hint">try me</span></div>` +
         (p.back ? `<div class="face back"><div class="art">${p.back}</div><div class="cap"><small>${p.chip}</small><h3>${p.title}</h3></div></div>` : '');
       c.addEventListener('click', e => { if (+c.dataset.i !== active) { e.preventDefault(); go(+c.dataset.i); } else if (p.href === '#') e.preventDefault(); });
+      if (p.mode === 'frames') {
+        const fr = ['splash-1', 'splash-2', 'splash-3', 'splash-final'].map(f => `assets/work/yochat/${f}.webp`); let tm = [];
+        c.addEventListener('mouseenter', () => { if (+c.dataset.i !== active) return; const im = c.querySelector('.art img'); fr.forEach((f, k) => tm.push(setTimeout(() => im.src = f, k * 420))); });
+        c.addEventListener('mouseleave', () => { tm.forEach(clearTimeout); tm = []; c.querySelector('.art img').src = fr[3]; });
+      }
       if (p.mode === 'tilt') {
         c.addEventListener('mousemove', e => {
           if (+c.dataset.i !== active) return;
