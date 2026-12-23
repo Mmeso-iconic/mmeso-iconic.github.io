@@ -26,7 +26,7 @@
     const calmMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const endX = .475, WALK = 82 / 24;
     const showStill = () => { walk.style.display = 'none'; still.style.display = 'block'; name.style.clipPath = 'none'; fadeEls.forEach(e => e.style.opacity = 1); };
-    if (calmMotion || isSafari || !walk.canPlayType('video/webm')) showStill();
+    if (calmMotion || isSafari || !walk.canPlayType('video/webm') || matchMedia('(max-width:820px)').matches) { showStill(); walk.removeAttribute('src'); walk.querySelectorAll('source').forEach(s => s.remove()); }
     else {
       still.style.display = 'none'; fadeEls.forEach(e => { e.style.opacity = 0; e.style.transition = 'opacity .8s'; });
       name.style.clipPath = 'inset(0 100% 0 0)';
@@ -232,4 +232,10 @@
   b.onclick = e => { e.stopPropagation(); const o = nav.classList.toggle('open'); b.setAttribute('aria-expanded', o); b.innerHTML = o ? 'Close <span aria-hidden="true">✕</span>' : 'Menu <span aria-hidden="true">☰</span>'; };
   nav.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); b.innerHTML = 'Menu <span aria-hidden="true">☰</span>'; }));
   document.addEventListener('click', e => { if (!nav.contains(e.target) && nav.classList.contains('open')) b.click(); });
+})();
+
+/* phone hero: tap her to wave (and say hi if the recording exists) */
+(() => {
+  const s = document.querySelector('.hero-sit'); if (!s) return;
+  s.addEventListener('click', () => { s.classList.remove('hi'); void s.offsetWidth; s.classList.add('hi'); const a = new Audio('assets/hi.mp3'); a.play().catch(() => {}); });
 })();
