@@ -118,6 +118,8 @@ html[data-theme="dark"] .hero-name{background:linear-gradient(90deg,#fff 0%,#FBE
 /* ---------- typewriter ---------- */
 .typeline{font-size:17px;font-weight:600;margin-top:8px;min-height:24px;color:var(--ink)}
 .caret{display:inline-block;width:2px;height:18px;background:var(--or);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes edgeflow{from{background-position:0 0}to{background-position:-250% 0}}
+@keyframes edgepulse{0%,55%,100%{opacity:.45}66%,88%{opacity:1}}
 @keyframes blink{50%{opacity:0}}
 .hero-text h1{margin-top:14px}
 
@@ -217,6 +219,8 @@ video.hero-me{width:auto;background:transparent}
 .hero-sit{display:none}
 @keyframes shimmer{0%{background-position:100% 0}55%,100%{background-position:0 0}}
 @keyframes wave{0%,62%,100%{transform:rotate(0)}66%{transform:rotate(12deg)}72%{transform:rotate(-7deg)}78%{transform:rotate(11deg)}84%{transform:rotate(-4deg)}90%{transform:rotate(6deg)}}
+@keyframes edgeflow{from{background-position:0 0}to{background-position:-250% 0}}
+@keyframes edgepulse{0%,55%,100%{opacity:.45}66%,88%{opacity:1}}
 @keyframes blink{0%,90%,95%,100%{opacity:0}92%,93%{opacity:1}}
 @media (max-width:820px){
   .hero-name,.hero-me,.hero-floor,.hero-spot{display:none!important}
@@ -225,11 +229,13 @@ video.hero-me{width:auto;background:transparent}
   .hero-sit img,.sit-glow,.sit-text{position:absolute}
   .sit-glow,.sit-text,.sit-base,.sit-shadow{inset:0;width:100%;height:100%}
   .sit-text{-webkit-mask:url(img/sit/text-mask.png) center/100% 100% no-repeat;mask:url(img/sit/text-mask.png) center/100% 100% no-repeat;
-    background:linear-gradient(105deg,var(--ink) 0 46.5%,#FFB27A 48.5%,#F26A1B 50%,#FFB27A 51.5%,var(--ink) 53.5% 100%);background-size:400% 100%;animation:shimmer 4.5s ease-in-out infinite}
-  html[data-theme="dark"] .sit-glow{filter:drop-shadow(0 0 10px rgba(242,106,27,.55)) drop-shadow(0 0 26px rgba(242,106,27,.3))}
-  .sit-hand{left:60.2%;top:11.875%;width:8.99%;transform-origin:52% 97%;animation:wave 5s ease-in-out 1.2s infinite;cursor:pointer}
+    background:var(--ink)}
+  .sit-edge{position:absolute;inset:0;-webkit-mask:url(img/sit/outline-mask.png) center/100% 100% no-repeat;mask:url(img/sit/outline-mask.png) center/100% 100% no-repeat;background:repeating-linear-gradient(100deg,rgba(242,106,27,.15) 0,#FFB27A 6%,#F26A1B 9%,rgba(242,106,27,.15) 16%,rgba(242,106,27,.15) 24%);background-size:250% 100%;animation:edgeflow 9s linear infinite,edgepulse 6s ease-in-out infinite}
+  .sit-glow{filter:drop-shadow(0 0 6px rgba(242,106,27,.7))}
+  html[data-theme="dark"] .sit-glow{filter:drop-shadow(0 0 8px rgba(242,106,27,.8)) drop-shadow(0 0 22px rgba(242,106,27,.4))}
+  .sit-hand{left:60.2%;top:11.875%;width:8.99%;transform-origin:52% 97%;animation:wave 6s ease-in-out infinite;cursor:pointer}
   .sit-blink{left:46.9%;top:12.5%;width:10.16%;opacity:0;animation:blink 4.2s linear infinite}
-  .hero-sit.hi .sit-hand{animation:wave 1.6s ease-in-out;animation-delay:-1s}
+  .hero-sit.hi .sit-hand{animation:wave 6s ease-in-out;animation-delay:-3.6s}
   .hero-text{bottom:36px}
 }
 @media (max-width:820px) and (prefers-reduced-motion:reduce){.sit-text,.sit-hand,.sit-blink{animation:none}}
@@ -237,4 +243,21 @@ video.hero-me{width:auto;background:transparent}
   .hero{height:auto;min-height:0;padding:104px var(--pad) 56px;display:flex;flex-direction:column;gap:34px}
   .hero-sit{position:relative;top:auto;left:auto;width:114vw;margin:0 0 0 calc(-7vw - 0px);align-self:center;margin-left:0}
   .hero-text{position:relative;left:auto;right:auto;bottom:auto;width:auto}
+}
+
+/* phones: everything centred */
+@media (max-width:820px){
+  .hero-text,.sec-title,.sec-lede,.num,.int-grid article,.work-intro,.work-head,.work-info,.about-hero,.ab-hero,.ab-text,.tl-head,.hob{text-align:center}
+  .sec-lede{margin-left:auto;margin-right:auto}
+  .work-head{align-items:center}
+  .filters{justify-content:flex-start;align-self:stretch}
+  .work-info .chip,.work-info a,.work-info .btn{margin-left:auto;margin-right:auto}
+  .work-info{display:flex;flex-direction:column;align-items:center}
+  .deck-ctrl{justify-content:center}
+  .num-grid,.int-grid{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+  .sec-title{justify-content:center;align-items:baseline;column-gap:12px;row-gap:0}
+  .sec-title small{width:100%;text-align:center;margin-bottom:4px}
+  .hob{justify-content:center}
 }
