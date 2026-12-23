@@ -18,6 +18,31 @@
     me.addEventListener('click', () => { const a = new Audio('assets/hi.mp3'); a.play().catch(() => {}); });
   }
 
+  /* typewriter under the name */
+  const tw = $('.type');
+  if (tw) {
+    const lines = ['I design interfaces people trust', 'I build in Unity & AR', 'I model in Blender', 'I study how people move in 3D', 'I teach girls to code'];
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) tw.textContent = lines[0];
+    else { let li = 0, ci = 0, del = false;
+      (function tick() { const t = lines[li]; tw.textContent = t.slice(0, ci);
+        if (!del && ci < t.length) ci++; else if (!del) { del = true; return setTimeout(tick, 1600); }
+        else if (ci > 0) ci--; else { del = false; li = (li + 1) % lines.length; }
+        setTimeout(tick, del ? 35 : 70); })(); }
+  }
+
+  /* numbers count up when they come into view */
+  document.querySelectorAll('[data-count]').forEach(n => {
+    const end = parseFloat(n.dataset.count), dec = (n.dataset.count.split('.')[1] || '').length, pre = n.dataset.pre || '', suf = n.dataset.suf || '';
+    const fmt = v => pre + v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + suf;
+    n.textContent = fmt(0);
+    new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); const t0 = performance.now();
+      (function f(t) { const k = Math.min((t - t0) / 1400, 1), e = 1 - Math.pow(1 - k, 3); n.textContent = fmt(end * e); if (k < 1) requestAnimationFrame(f); })(t0); }, { threshold: .6 }).observe(n);
+  });
+
+  /* sections fade up as you reach them */
+  const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(r => rv.observe(r));
+
   /* ---------- the work deck ---------- */
   const PROJECTS = [
     { id: 'depth', year: '2026', title: 'DEPTH GUIDES', chip: 'Research · Unity', cats: ['research', '3d'],
@@ -36,8 +61,8 @@
       world: '#1F5135', ink: '#FFFFFF', cbg: '#F4A62A', cink: '#111111', href: 'case.html?p=soup', mode: 'flip',
       art: `<img src="assets/work/soup/home.webp" alt="" style="width:100%;height:100%;object-fit:cover;object-position:top">`,
       back: `<img src="assets/work/soup/wf-food.webp" alt="" style="width:100%;height:100%;object-fit:cover;object-position:top">` },
-    { id: 'connect', year: '2025', title: 'CONNECT', chip: 'Unfinished brief', cats: ['ux'],
-      text: 'A hiring platform where the brief changed under me. What I researched and designed before it did.',
+    { id: 'connect', year: '2025', title: 'CONNECT', chip: 'Wireframes & low fidelity', cats: ['ux'],
+      text: 'A hiring platform where people prove their skills. The client asked for wireframes and low fidelity: research, flows and both journeys.',
       try: 'Hover the card: it flips from the candidate side to the employer side.',
       world: '#23286B', ink: '#FFFFFF', cbg: '#EEF0FF', cink: '#23286B', href: 'case.html?p=connect', mode: 'flip',
       art: `<img src="assets/work/connect/c-hired.webp" alt="" style="width:100%;height:100%;object-fit:cover;object-position:top">`,
@@ -111,7 +136,24 @@
     }, 280);
   }
 
-  function go(i) { active = (i + list.length) % list.length; layout(); paint(); }
+  function go(i) { active = (i + list.length) % list.length; layout(); paint(); restart(); }
+
+  /* the deck moves on its own every 4 seconds; resting on the front card for 3 seconds also moves it on.
+     It pauses while you drag, while the deck is off screen, and never runs for people who turn motion off. */
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let auto = null, hoverT = null, inView = false, hovering = false;
+  const prog = $('.auto-prog i');
+  function restart() {
+    clearTimeout(auto); if (prog) { prog.style.transition = 'none'; prog.style.width = '0'; }
+    if (calm || !inView || hovering) return;
+    requestAnimationFrame(() => { if (prog) { prog.style.transition = 'width 4s linear'; prog.style.width = '100%'; } });
+    auto = setTimeout(() => go(active + 1), 4000);
+  }
+  deck.addEventListener('mouseover', e => { const c = e.target.closest('.card.active'); if (!c || hovering) return;
+    hovering = true; clearTimeout(auto); if (prog) { prog.style.transition = 'width 3s linear'; prog.style.width = '100%'; }
+    clearTimeout(hoverT); hoverT = setTimeout(() => { hovering = false; go(active + 1); }, 3000); });
+  deck.addEventListener('mouseleave', () => { clearTimeout(hoverT); hovering = false; restart(); });
+  new IntersectionObserver(es => { inView = es[0].isIntersecting; restart(); }, { threshold: .5 }).observe(work);
   $('.prev').addEventListener('click', () => go(active - 1));
   $('.next').addEventListener('click', () => go(active + 1));
   addEventListener('keydown', e => { const r = work.getBoundingClientRect(); if (r.top > innerHeight / 2 || r.bottom < innerHeight / 2) return; if (e.key === 'ArrowRight') go(active + 1); if (e.key === 'ArrowLeft') go(active - 1); });

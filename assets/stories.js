@@ -1,9 +1,9 @@
 /* Project stories. Every image lives on this site, so nobody has to open Figma. */
 window.STORIES = {
   connect: {
-    title: 'CONNECT', chip: 'UX case study · Unfinished brief', world: '#23286B', ink: '#FFFFFF', accent: '#9AA2FF',
-    line: 'A hiring platform where people prove their skills instead of just listing them. The brief kept growing while I designed it.',
-    facts: [['Role', 'Research, flows, wireframes'], ['Time', 'About 4 weeks'], ['Tools', 'Figma'], ['Status', 'Unfinished: the brief changed']],
+    title: 'CONNECT', chip: 'Wireframes & low fidelity · 2025', world: '#23286B', ink: '#FFFFFF', accent: '#9AA2FF',
+    line: 'A hiring platform where people prove their skills instead of just listing them. The client asked me for wireframes and a low-fidelity design, and that was my contribution.',
+    facts: [['Asked for', 'Wireframes & low fidelity'], ['My part', 'Research, flows, wireframes'], ['Time', 'About 4 weeks'], ['Tools', 'Figma']],
     cover: ['connect/goal.webp', 'connect/c-dna.webp', 'connect/e-matches.webp'],
     chapters: [
       { kicker: 'The brief', title: 'Upload a CV, take a test, get hired.',
@@ -23,8 +23,8 @@ window.STORIES = {
       { kicker: 'The employer journey', title: 'Search a role, see the best matches.',
         text: 'Employers do not scroll CVs. They search a role and see candidates ranked by what they actually did in sprints.',
         type: 'path', screens: [['connect/e-search.webp', 'Search a role'], ['connect/e-matches.webp', 'Best matches'], ['connect/c-results2.webp', 'A candidate\'s proof']] },
-      { kicker: 'What I would do differently', title: 'Pin the brief down first.',
-        text: 'The idea changed faster than the design could settle. Next time I would agree on one core journey and test it with real job seekers before designing both sides. The wireframes stay as proof of the thinking.',
+      { kicker: 'What I delivered', title: 'Wireframes and low fidelity, both sides.',
+        text: 'The client asked for wireframes and a low-fidelity design, and that is what I handed over: two complete journeys, candidate and employer, from first question to results. The idea kept evolving after that. If I picked it up again, I would test the sprint flow with real job seekers before anyone added colour.',
         type: 'end' }
     ]
   },
