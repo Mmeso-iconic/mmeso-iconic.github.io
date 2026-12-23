@@ -104,3 +104,13 @@ html[data-theme="dark"] .hero-name{background:linear-gradient(90deg,#fff 0%,#FBE
   .deck{left:0;top:42%}.card{width:220px;height:310px;margin:-150px 0 0 -110px}
   .filters,.deck-tip{display:none}
 }
+/* growth timeline: newest on the right, where I started on the left */
+.growth-wrap{position:absolute;left:var(--pad);right:var(--pad);bottom:40px;display:flex;align-items:center;gap:18px;z-index:6;font-size:11.5px}
+.growth-wrap .g-l,.growth-wrap .g-r{opacity:.6;white-space:nowrap}
+.growth{position:relative;flex:1;height:2px;background:color-mix(in srgb,currentColor 25%,transparent)}
+.growth button{position:absolute;top:-9px;transform:translateX(-50%);background:none;border:0;color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
+.growth button i{width:20px;height:20px;border-radius:50%;border:2px solid currentColor;background:var(--world,#111);transition:.3s}
+.growth button.on i{background:currentColor;transform:scale(1.2)}
+.growth button span{font-weight:700}.growth button b{font-weight:400;opacity:0;transition:.3s;white-space:nowrap}
+.growth button.on b,.growth button:hover b{opacity:.8}
+.deck-ctrl{bottom:100px}.deck-tip{bottom:110px}

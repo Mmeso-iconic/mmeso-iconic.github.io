@@ -20,35 +20,38 @@
 
   /* ---------- the work deck ---------- */
   const PROJECTS = [
-    { id: 'depth', title: 'DEPTH GUIDES', chip: 'Research · Unity · 2026', cats: ['research', '3d'],
+    { id: 'depth', year: '2026', title: 'DEPTH GUIDES', chip: 'Research · Unity', cats: ['research', '3d'],
       text: "Can a pole and a floor shadow help first-time players judge depth? It did. They just couldn't feel it.",
       try: 'Move your cursor over the card: it tilts in 3D and its shadow moves with it.',
       world: '#111111', ink: '#FFFFFF', cbg: '#1A1A1A', cink: '#FFFFFF', href: 'depth-guides-study.html', mode: 'tilt',
       art: `<svg viewBox="0 0 260 300" fill="none"><path d="M20 250 L130 215 L240 250 L130 285 Z" stroke="#3a3a3a" stroke-width="2"/><g class="dg-cube"><rect x="100" y="60" width="60" height="60" stroke="#F26A1B" stroke-width="3"/><path d="M100 60 l18-16 h60 l-18 16 M160 60 l18-16 v60 l-18 16" stroke="#F26A1B" stroke-width="3"/></g><line x1="130" y1="120" x2="130" y2="244" stroke="#F26A1B" stroke-width="2"/><ellipse class="dg-shadow" cx="130" cy="248" rx="30" ry="7" fill="#F26A1B" fill-opacity=".45"/><circle cx="200" cy="110" r="22" stroke="#fff" stroke-width="2" stroke-dasharray="5 6"/></svg>` },
-    { id: 'plenty', title: 'PLENTYWAKA', chip: 'UX case study', cats: ['ux'],
+    { id: 'plenty', year: '2022', title: 'PLENTYWAKA', chip: 'UX case study', cats: ['ux'],
       text: 'Research, personas and flows for booking a ride across Lagos without the chaos.',
       try: 'Hover the card: the ride books itself along the route.',
       world: '#F5BC1B', ink: '#111111', cbg: '#111111', cink: '#F5BC1B', href: '#', mode: 'route',
       art: `<svg viewBox="0 0 260 300" fill="none"><rect width="260" height="300" fill="#1c1c1c"/><path d="M0 70 H260 M0 170 H260 M70 0 V300 M190 0 V300" stroke="#2a2a2a" stroke-width="14"/><path class="route" d="M40 250 C90 230 90 170 130 160 S200 120 210 60" stroke="#F5BC1B" stroke-width="4"/><circle cx="210" cy="60" r="9" fill="#F5BC1B"/><g class="bus"><rect x="22" y="232" width="40" height="24" rx="6" fill="#F5BC1B"/><circle cx="32" cy="258" r="5" fill="#fff"/><circle cx="52" cy="258" r="5" fill="#fff"/></g></svg>` },
-    { id: 'soup', title: 'JUST SOUP', chip: 'School project', cats: ['ux'],
+    { id: 'soup', year: '2023', title: 'JUST SOUP', chip: 'School project', cats: ['ux'],
       text: 'A food-ordering app taken from user flow, to wireframe, to final screen.',
       try: 'Hover the card: it flips from the final screen back to my wireframe.',
       world: '#1F5135', ink: '#FFFFFF', cbg: '#F4A62A', cink: '#111111', href: 'case.html?p=soup', mode: 'flip',
       art: `<img src="assets/work/soup/home.webp" alt="" style="width:100%;height:100%;object-fit:cover;object-position:top">`,
       back: `<img src="assets/work/soup/wf-food.webp" alt="" style="width:100%;height:100%;object-fit:cover;object-position:top">` },
-    { id: 'connect', title: 'CONNECT', chip: 'Unfinished brief', cats: ['ux'],
+    { id: 'connect', year: '2025', title: 'CONNECT', chip: 'Unfinished brief', cats: ['ux'],
       text: 'A hiring platform where the brief changed under me. What I researched and designed before it did.',
       try: 'Hover the card: it flips from the candidate side to the employer side.',
       world: '#23286B', ink: '#FFFFFF', cbg: '#EEF0FF', cink: '#23286B', href: 'case.html?p=connect', mode: 'flip',
       art: `<img src="assets/work/connect/c-hired.webp" alt="" style="width:100%;height:100%;object-fit:cover;object-position:top">`,
       back: `<img src="assets/work/connect/e-matters.webp" alt="" style="width:100%;height:100%;object-fit:cover;object-position:top">` },
-    { id: 'yochat', title: 'YO! CHAT', chip: 'Pitch, not selected', cats: ['ux'],
+    { id: 'yochat', year: '2025', title: 'YO! CHAT', chip: 'Pitch, not selected', cats: ['ux'],
       text: 'Making a chat-and-payments app feel safe from the very first screen.',
       try: 'Hover the card: the logo assembles itself, like the real splash screen.',
       world: '#6C5CE7', ink: '#FFFFFF', cbg: '#FFFFFF', cink: '#4B3CC4', href: 'case.html?p=yochat', mode: 'frames',
       art: `<img src="assets/work/yochat/splash-final.webp" alt="" style="width:100%;height:100%;object-fit:cover;object-position:top">` }
   ];
 
+  /* newest first: the deck reads as growth, from where I am now back to where I started */
+  const ORDER = ['depth', 'connect', 'yochat', 'soup', 'plenty'];
+  PROJECTS.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
   const work = $('.work'); if (!work) return;
   const deck = $('.deck'), info = $('.work-info'), ghost = $('.work-ghost'), nav = $('.nav');
   let list = PROJECTS.slice(), active = 0;
@@ -60,7 +63,7 @@
       c.className = 'card' + (p.mode === 'flip' ? ' flip' : '');
       c.href = p.href; c.dataset.i = i;
       c.style.setProperty('--c-bg', p.cbg); c.style.setProperty('--c-ink', p.cink);
-      c.innerHTML = `<div class="face front"><div class="art">${p.art}</div><div class="cap"><small>${p.chip}</small><h3>${p.title}</h3></div><span class="hint">try me</span></div>` +
+      c.innerHTML = `<div class="face front"><div class="art">${p.art}</div><div class="cap"><small>${p.year} · ${p.chip}</small><h3>${p.title}</h3></div><span class="hint">try me</span></div>` +
         (p.back ? `<div class="face back"><div class="art">${p.back}</div><div class="cap"><small>${p.chip}</small><h3>${p.title}</h3></div></div>` : '');
       c.addEventListener('click', e => { if (+c.dataset.i !== active) { e.preventDefault(); go(+c.dataset.i); } else if (p.href === '#') e.preventDefault(); });
       if (p.mode === 'frames') {
@@ -99,10 +102,11 @@
     nav.style.setProperty('--world-ink', p.ink);
     info.classList.add('swap');
     setTimeout(() => {
-      $('.chip', info).textContent = p.chip; $('h2', info).textContent = p.title; $('p', info).textContent = p.text;
+      $('.chip', info).textContent = p.year + ' · ' + p.chip; $('h2', info).textContent = p.title; $('p', info).textContent = p.text;
       $('.try span', info).textContent = p.try; $('.open', info).href = p.href; ghost.textContent = p.title;
       $('.count').innerHTML = String(active + 1).padStart(2, '0') + `<span> / ${String(list.length).padStart(2, '0')}</span>`;
-      $('.deck-bar i').style.width = ((active + 1) / list.length * 100) + '%';
+      const tl = $('.growth'); if (tl) { tl.innerHTML = list.map((q, k) => `<button class="${k === active ? 'on' : ''}" data-k="${k}" style="left:${list.length > 1 ? (1 - k / (list.length - 1)) * 100 : 50}%"><i></i><span>${q.year}</span><b>${q.title.toLowerCase()}</b></button>`).join('');
+        tl.querySelectorAll('button').forEach(b => b.onclick = () => go(+b.dataset.k)); }
       info.classList.remove('swap');
     }, 280);
   }
