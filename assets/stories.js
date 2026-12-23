@@ -1,5 +1,95 @@
 /* Project stories. Every image lives on this site, so nobody has to open Figma. */
 window.STORIES = {
+  vitdaa: {
+    title: 'VITDAA', chip: 'UX & UI · Collaboration · Live product', world: '#E30613', ink: '#FFFFFF', accent: '#FFD1D4', live: 'https://www.vitdaa.com/',
+    line: 'An African super-app for food, luxury and travel, designed with John Oyebamiji. I did most of the wireframing and UX thinking and about half of the high-fidelity screens.',
+    facts: [['My part', 'UX, wireframes, half the UI'], ['Team', 'With John Oyebamiji'], ['Year', '2026'], ['Status', 'Live product']],
+    cover: ['vitdaa/onboard-1.webp', 'vitdaa/splash-2.webp', 'vitdaa/onboard-3.webp'],
+    chapters: [
+      { kicker: 'The brief', title: 'One app, many services, no friction.',
+        text: 'Vitdaa brings food ordering, luxury and travel into one place. The challenge was making a big product feel simple from the first screen, for people who may never have used an app like it.',
+        type: 'quote', quote: 'Removing friction, bringing flow.' },
+      { kicker: 'The first impression', title: 'Onboarding that sells a feeling.',
+        text: 'Full-bleed photography, one line each, one clear button. Press play to step through it the way a new user would.',
+        type: 'flipbook', frames: ['vitdaa/splash.webp', 'vitdaa/splash-2.webp', 'vitdaa/onboard-1.webp', 'vitdaa/onboard-2.webp', 'vitdaa/onboard-3.webp', 'vitdaa/onboard-4.webp'] },
+      { kicker: 'The flows', title: 'Sign in, sign up, set up a profile.',
+        text: 'Most of my work was here: the thinking behind each step and the wireframes, then high-fidelity screens for half of them. Sign in, account creation, your bio, a photo, your location, done.',
+        type: 'image', image: 'vitdaa/flows.webp' },
+      { kicker: 'Working together', title: 'Two designers, one product.',
+        text: 'John and I split the product between us. I focused on the UX structure and wireframes and shared the high-fidelity design with him, which meant agreeing on one system and reviewing each other\'s screens.',
+        type: 'compare-list', lt: 'What I led', left: ['UX thinking and structure', 'Most of the wireframes', 'About half of the high-fidelity screens'], rt: 'What we shared', right: ['One visual system', 'Reviews of each other\'s work', 'A product that went live'] },
+      { kicker: 'It shipped', title: 'Now a live product.',
+        text: 'Vitdaa is live today. The site below is the real thing, not a mock-up.',
+        type: 'image', image: 'vitdaa/live-home.webp' },
+      { kicker: 'What I learned', title: 'Collaboration is a design skill.',
+        text: 'Designing half of something means your half has to fit the other half perfectly. I learned to name components clearly, explain decisions early and let the product, not my ego, decide.',
+        type: 'end' }
+    ]
+  },
+
+  enginemart: {
+    title: 'ENGINE MART', chip: 'Wireframes · Collaboration', world: '#2A2A2A', ink: '#FFFFFF', accent: '#F26A1B',
+    line: 'A marketplace for finding and booking services, designed with John Oyebamiji. The live product is for members only, so the wireframes tell the story.',
+    facts: [['My part', 'Structure, wireframes'], ['Team', 'With John Oyebamiji'], ['Platform', 'Desktop website'], ['Status', 'Live, members only']],
+    cover: ['enginemart/wireframes.webp', 'enginemart/wireframes.webp', 'enginemart/wireframes.webp'],
+    chapters: [
+      { kicker: 'The brief', title: 'Help people find the right service, fast.',
+        text: 'A marketplace has two jobs: help people find what they need, and help them trust who they are booking. The homepage had to do both before anyone scrolled far.',
+        type: 'quote', quote: 'Search first. Trust second. Book third.' },
+      { kicker: 'The structure', title: 'A homepage that answers questions in order.',
+        text: 'Hero with search by location and type, then categories, featured and popular services, online services, a support section, and a join-us call. Drag around the wireframes.',
+        type: 'pan', image: 'enginemart/wireframes.webp' },
+      { kicker: 'What I learned', title: 'Wireframes are where arguments are cheap.',
+        text: 'Keeping it grey let John and me disagree about order and content before anyone spent time on colour. The live product grew from this structure.',
+        type: 'end' }
+    ]
+  },
+
+  elevateher: {
+    title: 'ELEVATEHER', chip: 'Shipped website · Front-end', world: '#5B2A86', ink: '#FFFFFF', accent: '#7FD3F7', live: 'https://www.elevateherspace.com/',
+    line: 'The website for ElevateHER Innovation Space in Kano, where I worked as a front-end developer. My designs became the guides and templates for the live site.',
+    facts: [['My part', 'UI design, front-end'], ['Built with', 'React'], ['Year', '2025'], ['Status', 'Live website']],
+    cover: ['elevateher/live-home.webp', 'elevateher/live-pathways.webp', 'elevateher/live-home.webp'],
+    chapters: [
+      { kicker: 'The brief', title: 'A home for women learning tech.',
+        text: 'ElevateHER trains women in Kano in web development, AI and DevOps. The site had to feel welcoming and show real faces, real programmes and a clear next step.',
+        type: 'quote', quote: 'Empowering women in tech, starting with the homepage.' },
+      { kicker: 'From design to live', title: 'My designs became the template.',
+        text: 'I designed the interface, and those designs became the guide the team built from. I then built parts of it myself in React. This is the live homepage.',
+        type: 'image', image: 'elevateher/live-home.webp' },
+      { kicker: 'Learning pathways', title: 'Three clear paths in.',
+        text: 'Numbered cards make the choice simple: web development, artificial intelligence or DevOps.',
+        type: 'image', image: 'elevateher/live-pathways.webp' },
+      { kicker: 'What I learned', title: 'Shipping changes how you design.',
+        text: 'Designing for a site I also had to build taught me to design things that can actually be built, and to teach the interns who built them with me.',
+        type: 'end' }
+    ]
+  },
+
+  plenty: {
+    title: 'PLENTYWAKA', chip: 'UX case study · Internship research · 2022', world: '#F5BC1B', ink: '#111111', accent: '#111111',
+    line: 'A research-led case study for a transport startup during my product design internship at Digital Dreams. The startup never fully launched, but the research and flows did.',
+    facts: [['My part', 'Research, flows, UI'], ['Where', 'Digital Dreams internship'], ['Year', '2022'], ['Tools', 'Figma, FigJam']],
+    cover: ['plenty/home.webp', 'plenty/vehicle-found.webp', 'plenty/schedule-intra.webp'],
+    chapters: [
+      { kicker: 'The problem', title: 'Public transport is a struggle.',
+        text: 'Commuters told the same story: unstable prices, delays, discomfort and not knowing when a bus will come. People paid more for rides like Uber and Bolt just to avoid it.',
+        type: 'quote', quote: 'Fluid and easy commutes, at a price you can plan for.' },
+      { kicker: 'The research', title: 'From problems, to goals, to questions.',
+        text: 'I turned each problem into an objective, and each objective into questions to ask real commuters. Drag around the map.',
+        type: 'pan', image: 'plenty/research-tree.webp' },
+      { kicker: 'Booking a ride', title: 'Where to, what ride, what price.',
+        text: 'Pick a destination, choose a bus, keke or sedan, see the price before you commit, then track it. Drag along the path.',
+        type: 'path', screens: [['plenty/home.webp', 'Home'], ['plenty/where-to.webp', 'Where to'], ['plenty/vehicle-found.webp', 'Choose a ride'], ['plenty/price.webp', 'See the price'], ['plenty/vehicle-details.webp', 'Details'], ['plenty/waiting.webp', 'Waiting'], ['plenty/tracking.webp', 'Tracking']] },
+      { kicker: 'Planning ahead', title: 'Schedule a trip, keep the slip.',
+        text: 'For longer trips, people schedule within or between states, get a reminder, and print a slip to show at the park.',
+        type: 'path', screens: [['plenty/schedule-intra.webp', 'Within a state'], ['plenty/schedule-inter.webp', 'Between states'], ['plenty/scheduled.webp', 'Vehicle scheduled'], ['plenty/reminder.webp', 'Set a reminder'], ['plenty/print.webp', 'Print slip'], ['plenty/done.webp', 'Done']] },
+      { kicker: 'Where I started', title: 'My first real case study.',
+        text: 'This was 2022, my first product design internship. Looking back, I would test the price screen with real commuters, since price was their biggest fear.',
+        type: 'end' }
+    ]
+  },
+
   connect: {
     title: 'CONNECT', chip: 'Wireframes & low fidelity · 2025', world: '#23286B', ink: '#FFFFFF', accent: '#9AA2FF',
     line: 'A hiring platform where people prove their skills instead of just listing them. The client asked me for wireframes and a low-fidelity design, and that was my contribution.',

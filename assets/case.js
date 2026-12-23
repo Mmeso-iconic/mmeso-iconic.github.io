@@ -2,7 +2,7 @@
 (() => {
   const id = new URLSearchParams(location.search).get('p') || 'connect';
   const S = window.STORIES[id]; if (!S) { location.href = 'index.html#work'; return; }
-  const ids = Object.keys(window.STORIES), nextId = ids[(ids.indexOf(id) + 1) % ids.length], N = window.STORIES[nextId];
+  const ids = ['vitdaa', 'enginemart', 'connect', 'yochat', 'elevateher', 'soup', 'plenty'].filter(k => window.STORIES[k]), nextId = ids[(ids.indexOf(id) + 1) % ids.length], N = window.STORIES[nextId];
   const W = 'assets/work/', el = document.querySelector('.case');
   el.style.setProperty('--w', S.world); el.style.setProperty('--wi', S.ink); el.style.setProperty('--acc', S.accent);
   document.title = S.title.charAt(0) + S.title.slice(1).toLowerCase() + ' · Mmesoma Ugwuanyi';
@@ -12,7 +12,7 @@
   el.querySelector('.case-hero').innerHTML = `<div class="ghost">${S.title}</div>
     <div><a class="back" href="index.html#work">← All work</a><br><span class="chip">${S.chip}</span><h1>${S.title}</h1>
     <p class="line">${S.line}</p><div class="facts">${S.facts.map(f => `<span><b>${f[0]}</b>${f[1]}</span>`).join('')}</div>
-    <button class="start">Start the story →</button></div>
+    <button class="start">Start the story →</button>${S.live ? ` <a class="start" style="background:transparent;color:var(--wi);border:1px solid var(--wi)" href="${S.live}" target="_blank" rel="noopener">Visit the live site ↗</a>` : ''}</div>
     <div class="fan">${S.cover.map(c => ph(c)).join('')}</div>`;
 
   /* chapters */
@@ -25,7 +25,7 @@
       case 'pan': return `<div class="pan"><img src="${W + c.image}" alt="" draggable="false"></div>`;
       case 'image': return `<img class="framed zoom" src="${W + c.image}" alt="" loading="lazy">`;
       case 'compare': return `<div style="display:flex;gap:40px;align-items:center"><div class="compare"><img src="${W + c.before}" alt="Wireframe"><div class="after"><img src="${W + c.after}" alt="Final screen"></div><div class="handle"></div><span class="lbl" style="left:16px">Wireframe</span><span class="lbl" style="right:16px">Final</span></div>${c.extra ? `<div class="step">${ph(c.extra[0])}<small>${c.extra[1]}</small></div>` : ''}</div>`;
-      case 'flipbook': return `<div class="flip" data-frames='${JSON.stringify(c.frames)}'>${ph(c.frames[c.frames.length - 1])}<div class="dots">${c.frames.map((f, i) => `<i class="${i === c.frames.length - 1 ? 'on' : ''}"></i>`).join('')}</div><button class="play">▶ Play the splash</button></div>`;
+      case 'flipbook': return `<div class="flip" data-frames='${JSON.stringify(c.frames)}'>${ph(c.frames[c.frames.length - 1])}<div class="dots">${c.frames.map((f, i) => `<i class="${i === c.frames.length - 1 ? 'on' : ''}"></i>`).join('')}</div><button class="play">▶ Play it</button></div>`;
       case 'end': return `<div class="endcard"><span class="chip" style="background:var(--or-t)">Next project</span><a class="next-card" href="case.html?p=${nextId}" style="background:${N.world}">${ph(N.cover[0])}<div><small>${N.chip}</small><h3>${N.title}</h3></div></a><a href="index.html#work" style="font-size:14px;color:var(--muted)">← Back to all work</a></div>`;
     }
   };

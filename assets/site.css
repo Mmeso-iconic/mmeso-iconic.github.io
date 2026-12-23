@@ -163,3 +163,8 @@ html[data-theme="dark"] .hero-name{background:linear-gradient(90deg,#fff 0%,#FBE
 .foot{display:flex;justify-content:space-between;padding:26px var(--pad);border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 .nav:not(.on-world){background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px)}
 @media (max-width:900px){.num-grid,.int-grid{grid-template-columns:minmax(0,1fr)}.num b{font-size:52px}}
+
+/* entrance clip and its still fallback share the character's place */
+.hero-still{display:none}
+video.hero-me{width:auto;background:transparent}
+.hero-walk + .hero-still + .hero-hi{}

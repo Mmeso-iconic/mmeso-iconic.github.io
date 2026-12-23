@@ -18,6 +18,34 @@
     me.addEventListener('click', () => { const a = new Audio('assets/hi.mp3'); a.play().catch(() => {}); });
   }
 
+  /* the entrance: she walks in from the left, MMESOMA writes itself behind her, she turns and the rest of the name appears */
+  const walk = $('.hero-walk'), still = $('.hero-still'), name = $('.hero-name');
+  if (walk && still && name) {
+    const hero = $('.hero'), floor = $('.hero-floor'), fadeEls = [...document.querySelectorAll('.hero-text, .now, .down')];
+    const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+    const calmMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const endX = .475, WALK = 82 / 24;
+    const showStill = () => { walk.style.display = 'none'; still.style.display = 'block'; name.style.clipPath = 'none'; fadeEls.forEach(e => e.style.opacity = 1); };
+    if (calmMotion || isSafari || !walk.canPlayType('video/webm')) showStill();
+    else {
+      still.style.display = 'none'; fadeEls.forEach(e => { e.style.opacity = 0; e.style.transition = 'opacity .8s'; });
+      name.style.clipPath = 'inset(0 100% 0 0)';
+      const frame = () => {
+        const t = walk.currentTime, W = hero.clientWidth;
+        const p = Math.min(t / WALK, 1), x = (-0.12 + (endX + 0.12) * p) * W;
+        walk.style.left = x + 'px'; walk.style.transform = 'translateX(-50%)'; if (floor) floor.style.left = x + 'px';
+        let edge = x + walk.clientWidth * .05;
+        if (t > WALK) edge += (W - edge) * Math.min((t - WALK) / 1.1, 1);
+        name.style.clipPath = `inset(0 ${Math.max(0, W - edge)}px 0 0)`;
+        if (t > WALK + .6) fadeEls.forEach(e => e.style.opacity = 1);
+        if (!walk.ended) requestAnimationFrame(frame); else { name.style.clipPath = 'none'; walk.style.left = ''; walk.style.transform = ''; if (floor) floor.style.left = ''; }
+      };
+      walk.addEventListener('playing', () => requestAnimationFrame(frame), { once: true });
+      walk.play().catch(showStill);
+      setTimeout(() => { if (walk.paused && !walk.ended) showStill(); }, 2500);
+    }
+  }
+
   /* typewriter under the name */
   const tw = $('.type');
   if (tw) {
@@ -45,6 +73,23 @@
 
   /* ---------- the work deck ---------- */
   const PROJECTS = [
+    { id: 'vitdaa', year: '2026', title: 'VITDAA', chip: 'UX & UI · Collaboration · Live', cats: ['ux', 'live'],
+      text: 'An African super-app for food, luxury and travel, designed with John Oyebamiji. Most of the UX and wireframes, half the UI. Now live.',
+      try: 'Hover the card: it plays the onboarding like a new user would see it.',
+      world: '#E30613', ink: '#FFFFFF', cbg: '#111111', cink: '#FFFFFF', href: 'case.html?p=vitdaa', mode: 'frames',
+      frames: ['vitdaa/splash', 'vitdaa/splash-2', 'vitdaa/onboard-1', 'vitdaa/onboard-2', 'vitdaa/onboard-3', 'vitdaa/onboard-4'],
+      art: `<img src="assets/work/vitdaa/onboard-2.webp" alt="" style="width:100%;height:100%;object-fit:cover;object-position:top">` },
+    { id: 'enginemart', year: '2026', title: 'ENGINE MART', chip: 'Wireframes · Collaboration', cats: ['ux'],
+      text: 'A marketplace for booking services, designed with John Oyebamiji. Live for members only, so the wireframes tell the story.',
+      try: 'Move your cursor over the card: the wireframe tilts in 3D.',
+      world: '#2A2A2A', ink: '#FFFFFF', cbg: '#F2F2F2', cink: '#111111', href: 'case.html?p=enginemart', mode: 'tilt',
+      art: `<img src="assets/work/enginemart/wireframes.webp" alt="" style="width:100%;height:100%;object-fit:cover;object-position:left top">` },
+    { id: 'elevateher', year: '2025', title: 'ELEVATEHER', chip: 'Shipped website · Front-end', cats: ['live'],
+      text: 'The live website for ElevateHER Innovation Space. My designs became the templates, and I built parts of it in React.',
+      try: 'Hover the card: it scrolls through the live site.',
+      world: '#5B2A86', ink: '#FFFFFF', cbg: '#FFFFFF', cink: '#5B2A86', href: 'case.html?p=elevateher', mode: 'frames',
+      frames: ['elevateher/live-home', 'elevateher/live-pathways'],
+      art: `<img src="assets/work/elevateher/live-home.webp" alt="" style="width:100%;height:100%;object-fit:cover;object-position:left top">` },
     { id: 'depth', year: '2026', title: 'DEPTH GUIDES', chip: 'Research · Unity', cats: ['research', '3d'],
       text: "Can a pole and a floor shadow help first-time players judge depth? It did. They just couldn't feel it.",
       try: 'Move your cursor over the card: it tilts in 3D and its shadow moves with it.',
@@ -53,7 +98,7 @@
     { id: 'plenty', year: '2022', title: 'PLENTYWAKA', chip: 'UX case study', cats: ['ux'],
       text: 'Research, personas and flows for booking a ride across Lagos without the chaos.',
       try: 'Hover the card: the ride books itself along the route.',
-      world: '#F5BC1B', ink: '#111111', cbg: '#111111', cink: '#F5BC1B', href: '#', mode: 'route',
+      world: '#F5BC1B', ink: '#111111', cbg: '#111111', cink: '#F5BC1B', href: 'case.html?p=plenty', mode: 'route',
       art: `<svg viewBox="0 0 260 300" fill="none"><rect width="260" height="300" fill="#1c1c1c"/><path d="M0 70 H260 M0 170 H260 M70 0 V300 M190 0 V300" stroke="#2a2a2a" stroke-width="14"/><path class="route" d="M40 250 C90 230 90 170 130 160 S200 120 210 60" stroke="#F5BC1B" stroke-width="4"/><circle cx="210" cy="60" r="9" fill="#F5BC1B"/><g class="bus"><rect x="22" y="232" width="40" height="24" rx="6" fill="#F5BC1B"/><circle cx="32" cy="258" r="5" fill="#fff"/><circle cx="52" cy="258" r="5" fill="#fff"/></g></svg>` },
     { id: 'soup', year: '2023', title: 'JUST SOUP', chip: 'School project', cats: ['ux'],
       text: 'A food-ordering app taken from user flow, to wireframe, to final screen.',
@@ -75,7 +120,7 @@
   ];
 
   /* newest first: the deck reads as growth, from where I am now back to where I started */
-  const ORDER = ['depth', 'connect', 'yochat', 'soup', 'plenty'];
+  const ORDER = ['depth', 'vitdaa', 'enginemart', 'connect', 'yochat', 'elevateher', 'soup', 'plenty'];
   PROJECTS.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
   const work = $('.work'); if (!work) return;
   const deck = $('.deck'), info = $('.work-info'), ghost = $('.work-ghost'), nav = $('.nav');
@@ -92,9 +137,9 @@
         (p.back ? `<div class="face back"><div class="art">${p.back}</div><div class="cap"><small>${p.chip}</small><h3>${p.title}</h3></div></div>` : '');
       c.addEventListener('click', e => { if (+c.dataset.i !== active) { e.preventDefault(); go(+c.dataset.i); } else if (p.href === '#') e.preventDefault(); });
       if (p.mode === 'frames') {
-        const fr = ['splash-1', 'splash-2', 'splash-3', 'splash-final'].map(f => `assets/work/yochat/${f}.webp`); let tm = [];
-        c.addEventListener('mouseenter', () => { if (+c.dataset.i !== active) return; const im = c.querySelector('.art img'); fr.forEach((f, k) => tm.push(setTimeout(() => im.src = f, k * 420))); });
-        c.addEventListener('mouseleave', () => { tm.forEach(clearTimeout); tm = []; c.querySelector('.art img').src = fr[3]; });
+        const fr = (p.frames || ['yochat/splash-1', 'yochat/splash-2', 'yochat/splash-3', 'yochat/splash-final']).map(f => `assets/work/${f}.webp`); let tm = [];
+        c.addEventListener('mouseenter', () => { if (+c.dataset.i !== active) return; const im = c.querySelector('.art img'); im.dataset.orig = im.dataset.orig || im.src; fr.forEach((f, k) => tm.push(setTimeout(() => im.src = f, k * 420))); });
+        c.addEventListener('mouseleave', () => { tm.forEach(clearTimeout); tm = []; c.querySelector('.art img').src = p.frames ? c.querySelector('.art img').dataset.orig || fr[0] : fr[3]; });
       }
       if (p.mode === 'tilt') {
         c.addEventListener('mousemove', e => {
